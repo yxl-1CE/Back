@@ -1,0 +1,27 @@
+server:
+  port: 9000
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 117.72.182.173:8848
+        namespace: yxl
+        username: nacos
+        password: nacos
+    gateway:
+      routes:
+        - id: frame-service
+          uri: lb://frame-service
+          predicates:
+            - Path=/frame/**
+          filters:
+            - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

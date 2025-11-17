@@ -1,0 +1,19 @@
+server:
+  port: 8001
+
+spring:
+  application:
+    name: frame-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 117.72.182.173:8848
+        namespace: yxl
+        username: nacos
+        password: nacos
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
